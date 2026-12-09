@@ -44,7 +44,7 @@ description: 把任务拆给 Claude、Codex CLI、agy（Gemini）多个 agent �
 - “只用读文件的工具、不执行 shell、不列目录”这句由 `dispatch.py` 自动加在每张 agy 卡的 prompt 最前面（`AGY_PREAMBLE`），不用再手写。
 - agy 卡的 inputs 必须是 cwd 内已存在的文件，列目录或写 `../` 路径会被 `dispatch.py` 的校验拒绝。要读的文件（包括截图）先复制到卡的 cwd 下，例如 `.agent-runs/shots/`。
 - 退出码 0 但交付物不存在时，dispatch 会直接提示，stderr 里有 `auto-denied` 也会点出来。
-- 只看截图、扫描件的核对卡用 `gemini-4-neon-high`，不要用 Flash。
+- 只看截图、扫描件的核对卡用 `gemini-4-neon-high`，不要用 Hydrogen low 这类轻量档。
 
 ## 课程作业、非 git 目录、本地数据库（2026-11-23 数据库实验三的教训）
 

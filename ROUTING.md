@@ -34,9 +34,11 @@
 | 整仓代码地图、多篇论文 / PDF、长日志 | agy | `gemini-4-neon-xhigh` | 已在模型名里 | read |
 | 图片、截图、扫描件、论文图表 | agy | `gemini-4-neon-high` | 已在模型名里 | read |
 | 方案 ↔ 实现一致性、事实交叉核验 | agy | `gemini-4-hydrogen-high` | 已在模型名里 | read |
-| 批量轻量摘要、分类 | agy | `gemini-3.8-flash-low` / `-medium` | 已在模型名里 | read |
+| 批量轻量摘要、分类 | agy | `gemini-4-hydrogen-low` / `-medium` | 已在模型名里 | read |
 
 档位选择：先用表里的默认档；同一任务失败一次再升一档，不要一开始就全开 xhigh/max。`ultra` 只在用户明确要求时用。
+
+agy 里还有 `gemini-4-carbon-*` 和 `gemini-pro-orchestrator*`，不用：Carbon 又贵又慢，比 Neon 提升不大；Orchestrator 自己再派活，和本流程的调度重叠。`gemini-3.8-flash-*` 在 2026-12-09 的 `agy models` 里已经没有，轻量活改用 Hydrogen low/medium。
 
 ## 大方案流水线（先于写代码）
 
@@ -58,7 +60,7 @@ T0 Claude 契约 → T1 Gemini 代码地图 → T2 Codex sol 实现(+单测) →
 ```
 
 - 阅读 / 调研类：Gemini 读 → Claude 写结论；关键事实再让另一家核一遍。
-- 写作类：Claude 写 → Gemini Flash 或 Codex luna 只做事实和格式核对。
+- 写作类：Claude 写 → Gemini Hydrogen low 或 Codex luna 只做事实和格式核对。
 - 界面文案和交互：Claude 先做一版 → Gemini Neon 当顾问改一遍（告诉它这一页给谁用、要让人做成什么、现在的文案和交互）→ Claude 对照功能实际怎么用核实后采纳。它编出来的功能、给出的承诺不采纳。只改几个字的不走这一步。
 - 小任务（几次工具调用就能完成）不走流水线，Claude 直接做。
 

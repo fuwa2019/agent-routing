@@ -73,7 +73,7 @@ python3 ~/Workspace/_agents/dispatch.py run .agent-runs/cards/T1.md .agent-runs/
 ## 验证记录
 
 2026-11-23 mac 实测：
-- `agy gemini-3.8-flash-low` 只读：通过
+- `agy gemini-3.8-flash-low` 只读：通过（2026-12-09 起 agy 已不再提供该型号，轻量活改用 `gemini-4-hydrogen-low`，尚未实测）
 - `codex gpt-6.1-terra medium` 只读：通过
 - Codex 写模式加自动 worktree：通过，主工作区未改，`.agent-runs/` 已加入 exclude
 - agy plan 模式加只读白名单：`shasum`、`cd`、`&&`、管道组成的复合命令都能执行；不加白名单时 27 秒退出、没有输出
