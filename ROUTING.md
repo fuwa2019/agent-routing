@@ -38,11 +38,12 @@
 
 档位选择：先用表里的默认档；同一任务失败一次再升一档，不要一开始就全开 xhigh/max。`ultra` 只在用户明确要求时用。
 
+Codex 目录里的 `codex-auto-review` 不用来审代码：它是 Codex「Auto-review」审批功能背后的模型，只判断越过沙箱的操作（联网、沙箱外写文件等）能不能放行，不看 diff。
+
 agy 里还有 `gemini-4-carbon-*` 和 `gemini-pro-orchestrator*`，不用：Carbon 又贵又慢，比 Neon 提升不大；Orchestrator 自己再派活，和本流程的调度重叠。`gemini-3.8-flash-*` 在 2026-12-09 的 `agy models` 里已经没有，轻量活改用 Hydrogen low/medium。
 
 试行中（2026-12-09 起，攒够几次对比再定）：
 - Sol 实现卡默认从 high 降到 medium。依据是第三方测评：Sol 开 xhigh 平均 12.6 分钟，补丁得分反而从 42 降到 40。medium 失败一次再升档；记下升档的卡，升档多就改回 high。
-- `codex-auto-review`（Codex 模型目录里有，资料很少）：拿一张已经用 `gpt-6.2-astra` 审过的旧审查卡，只改 model 重跑，对比找出的阻断项、用时和费用。比 astra 差就不用。
 
 ## 大方案流水线（先于写代码）
 
