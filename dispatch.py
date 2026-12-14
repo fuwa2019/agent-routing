@@ -104,6 +104,10 @@ def validate(card: Path, meta: dict) -> list[str]:
         errs.append("mode 必须是 read 或 write")
     if meta.get("effort") and meta["effort"] not in EFFORTS:
         errs.append(f"effort 必须是 {sorted(EFFORTS)}")
+    stray = [k for k in meta if k.startswith("-")]
+    if stray:
+        errs.append("front matter 不支持 YAML 列表（会被静默丢弃）；inputs/depends 要用逗号分隔写在同一行: "
+                    + ", ".join(stray[:3]))
     if meta.get("worktree") and meta.get("tool") != "codex":
         errs.append("worktree 只用于 codex")
     cwd = (card.parent / meta.get("cwd", ".")).resolve()
