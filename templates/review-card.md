@@ -1,7 +1,7 @@
 ---
 id: T1
 tool: codex
-model: gpt-6.2-astra
+model: gpt-6.3-astra
 effort: high                 # 默认 high；diff 碰到钱、权限和登录、对外发消息、删改数据的文件时用 xhigh
 mode: read
 cwd: .                       # write 卡用了 worktree 的，填 worktree 的绝对路径

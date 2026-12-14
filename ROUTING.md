@@ -27,7 +27,7 @@
 | 前端 / UI 设计 | Claude | Opus 5.5 + 设计类 skill | high | — |
 | 界面文案和交互的顾问意见（Claude 先出一版） | agy | `gemini-4-neon-high` | 已在模型名里 | read |
 | 现有代码库里实现、调试、写测试 | Codex | `gpt-6.2-sol` | high；跨模块或数值敏感用 xhigh | write + worktree |
-| 对抗式代码审查 | Codex | `gpt-6.2-astra` | high；diff 碰到钱、权限和登录、对外发消息、删改数据时用 xhigh | read（`new --kind review`，最多两轮） |
+| 对抗式代码审查 | Codex | `gpt-6.3-astra` | high；diff 碰到钱、权限和登录、对外发消息、删改数据时用 xhigh | read（`new --kind review`，最多两轮） |
 | 数学推导、算法设计 | Codex | `gpt-6.2-sol` | xhigh | read |
 | 机械改动、批量重命名、跑脚本收集输出 | Codex | `gpt-6.1-terra` | medium | write |
 | grep、盘点、核对路径等杂活 | Codex | `gpt-6-luna` | medium（low 档实测会不调工具直接放弃） | read |
